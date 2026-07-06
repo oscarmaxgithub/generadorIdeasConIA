@@ -1,40 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+Este es un proyecto de [Next.js](https://nextjs.org) generado con [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app), que combina un frontend en React/Next.js con una función serverless en Python (FastAPI) que genera ideas de negocio con IA usando [OpenRouter](https://openrouter.ai).
 
-## Getting Started
+## Requisitos previos
 
-First, run the development server:
+- [Node.js](https://nodejs.org) 18 o superior
+- [Python](https://www.python.org) 3.9 o superior y `pip`
+- Una cuenta de [Vercel](https://vercel.com) (para desplegar o para correr el proyecto localmente con `vercel dev`)
+- Una API key de [OpenRouter](https://openrouter.ai/keys)
+
+## Instalación
+
+1. Clona el repositorio e instala las dependencias de Node:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Instala las dependencias de Python usadas por la función serverless en `api/index.py`:
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+pip install -r requirements.txt
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+3. Crea un archivo `.env` en la raíz del proyecto con tu API key de OpenRouter:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+```bash
+OPENROUTER_API_KEY=tu_api_key_aqui
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Ejecutar el proyecto localmente
 
-## Learn More
+Este proyecto tiene dos partes: las páginas de Next.js (`pages/`) y una función serverless en Python (`api/index.py`) que Vercel expone en la ruta `/api`. Para levantar ambas partes juntas localmente, usa la CLI de Vercel en lugar de `next dev`:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install -g vercel
+vercel dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+Esto simula el entorno de Vercel en tu máquina, incluyendo la ejecución de la función Python y la carga de las variables de entorno definidas en `.env`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver el resultado. La página consume el endpoint `/api`, que devuelve un stream (Server-Sent Events) con una idea de negocio generada por IA.
 
-## Deploy on Vercel
+> Nota: si solo necesitas trabajar en el frontend y no en la función Python, puedes usar `npm run dev`, pero el endpoint `/api` no funcionará porque `next dev` no ejecuta funciones serverless en Python.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estructura del proyecto
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+- `pages/index.tsx` — página principal que consume el endpoint `/api` y renderiza la idea de negocio en Markdown.
+- `api/index.py` — función serverless en Python (FastAPI) que llama a la API de OpenRouter y transmite la respuesta como Server-Sent Events.
+- `requirements.txt` — dependencias de Python necesarias para la función serverless.
+
+## Despliegue en Vercel
+
+El proyecto ya está configurado para desplegarse en [Vercel](https://vercel.com), que detecta automáticamente tanto el proyecto de Next.js como la función Python dentro de `api/`.
+
+1. Sube el repositorio a GitHub, GitLab o Bitbucket (o usa la CLI de Vercel directamente).
+2. Importa el proyecto en [Vercel](https://vercel.com/new).
+3. En la configuración del proyecto, agrega la variable de entorno `OPENROUTER_API_KEY` con tu API key de OpenRouter (Project Settings → Environment Variables).
+4. Despliega. Vercel instalará automáticamente las dependencias de `package.json` y `requirements.txt`.
+
+También puedes desplegar desde tu terminal con:
+
+```bash
+vercel
+```
+
+## Más información
+
+Para aprender más sobre Next.js, revisa los siguientes recursos:
+
+- [Documentación de Next.js](https://nextjs.org/docs) — funciones y API de Next.js.
+- [Aprende Next.js](https://nextjs.org/learn-pages-router) — tutorial interactivo de Next.js.
+- [Repositorio de Next.js en GitHub](https://github.com/vercel/next.js) — tus comentarios y contribuciones son bienvenidos.
+
+Para más detalles sobre el despliegue, consulta la [documentación de despliegue de Next.js](https://nextjs.org/docs/pages/building-your-application/deploying).
