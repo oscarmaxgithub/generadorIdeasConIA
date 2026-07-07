@@ -4,8 +4,8 @@ export default function Document() {
   return (
     <Html lang="es">
       <Head>
-        <title>Generador de Ideas de Negocio</title>
-        <meta name="description" content="Generador de ideas de negocio con inteligencia artificial" />
+        <title>Asistente de consultas médicas</title>
+        <meta name="description" content="Resúmenes de consultas médicas impulsados por IA" />
       </Head>
       <body>
         <Main />
